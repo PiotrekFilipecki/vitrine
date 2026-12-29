@@ -201,3 +201,35 @@ for (const el of document.querySelectorAll('.settings,.tag,.timeline,#compare'))
 import('../packages/element/dist/index.js').catch(() => {
   message.textContent = 'Showing a simplified glass preview.';
 });
+
+// A normal link still opens the MP4 without JS. README deep links open paused.
+const film = $('#how-it-works');
+const video = film.querySelector('video');
+const watch = $('#watch');
+function showFilm() {
+  if (film.open) return;
+  film.showModal();
+  if (video.readyState === 0) video.load();
+}
+watch.onclick = (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  showFilm();
+  video.play().catch(() => {
+    /* Native controls and the MP4 link remain available if playback is blocked. */
+  });
+};
+film.addEventListener('close', () => {
+  video.pause();
+  if (location.hash === '#how-it-works') {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  // WebKit does not always focus a link activated with a pointer before showModal.
+  watch.focus({ preventScroll: true });
+});
+function followFilmLink() {
+  if (location.hash === '#how-it-works') showFilm();
+  else if (film.open) film.close();
+}
+window.addEventListener('hashchange', followFilmLink);
+followFilmLink();

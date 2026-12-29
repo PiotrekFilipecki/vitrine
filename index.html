@@ -42,11 +42,38 @@
     <header>
       <a class="brand" href="./"><img src="./launch/mark.svg" width="32" height="30" alt="" />VITRINE</a>
       <nav aria-label="Main">
-        <a href="./examples/static/">Store demo <span aria-hidden="true">↗</span></a
+        <a href="./launch/walkthrough.mp4" id="watch" aria-haspopup="dialog"
+          ><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
+            <path d="M1 0 12 7 1 14Z" /></svg
+          >How it works</a
+        ><a href="./examples/static/">Store demo <span aria-hidden="true">↗</span></a
         ><a href="#install">Get started</a
         ><a href="https://github.com/PiotrekFilipecki/vitrine">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
+    <dialog id="how-it-works" aria-labelledby="film-title">
+      <div class="film-head">
+        <h2 id="film-title">How it works</h2>
+        <form method="dialog"><button autofocus>Close</button></form>
+      </div>
+      <video
+        width="1280"
+        height="720"
+        controls
+        playsinline
+        preload="none"
+        aria-label="Preview your launch in VITRINE"
+        aria-describedby="steps"
+      >
+        <source src="./launch/walkthrough.mp4" type="video/mp4" />
+        <source src="./launch/walkthrough.webm" type="video/webm" />
+      </video>
+      <p id="steps">
+        Choose a photo and set a release date. Drag the slider through the last 30 days or press play. The
+        closer you get to release day, the clearer the photo becomes. Your file stays in this tab.
+      </p>
+      <a href="./launch/walkthrough.mp4" download>Download the silent walkthrough (MP4)</a>
+    </dialog>
     <main>
       <section id="preview" aria-labelledby="headline">
         <div class="intro">

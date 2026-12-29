@@ -650,3 +650,87 @@ footer :focus-visible {
     border: 1px solid;
   }
 }
+#watch,
+.film-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#watch svg {
+  width: 10px;
+}
+html:has(#how-it-works[open]) {
+  overflow: hidden;
+}
+#how-it-works {
+  width: min(95vw, 1100px);
+  max-width: 95vw;
+  max-height: 95dvh;
+  overscroll-behavior: contain;
+  border: 1px solid;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--paper);
+  color: var(--ink);
+}
+#how-it-works::backdrop {
+  background: rgb(20 19 18 / 0.68);
+}
+.film-head {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.film-head h2 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 48px);
+}
+.film-head button,
+#how-it-works a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 40px;
+}
+#how-it-works video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62dvh;
+  background: var(--ink);
+}
+#steps {
+  font-size: 16px;
+  max-width: 74ch;
+  margin: 16px 0 6px;
+}
+#how-it-works a {
+  font-size: 14px;
+}
+@media (max-width: 680px) {
+  nav a[href='#install'] {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+  nav a span {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
+  nav a[href='./examples/static/'] {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+  #watch {
+    gap: 4px;
+  }
+}

@@ -116,3 +116,32 @@ test('keyboard, accessible landmarks and no horizontal overflow', async ({ page,
     }
   }
 });
+
+test('walkthrough loads only on demand, plays and closes, README opens it paused', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('walkthrough.')) requests.push(r.url());
+  });
+  await page.goto('/');
+  const film = page.getByRole('dialog', { name: 'How it works' });
+  const video = page.locator('video');
+  await expect(page.locator('#choose')).toBeVisible();
+  expect(requests).toEqual([]);
+  await page.locator('#watch').click();
+  await expect(film).toBeVisible();
+  await expect.poll(() => video.evaluate((el) => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+  expect(requests.length).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(film).not.toBeVisible();
+  await expect(video).toHaveJSProperty('paused', true);
+  await expect(page.locator('#watch')).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#how-it-works');
+  await expect(film).toBeVisible();
+  await expect(video).toHaveJSProperty('paused', true);
+  const audit = await new AxeBuilder({ page }).analyze();
+  expect(audit.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
+  await film.getByRole('button', { name: 'Close' }).click();
+  await expect(page).toHaveURL('/');
+  await expect(page.locator('#watch')).toBeFocused();
+});
