@@ -10,6 +10,7 @@
  *   knobs      variance 6 · motion 6 (one orchestrated moment: the glass) · density 3
  *   negative   NOT a Dribbble shader gallery, a "WebGL effects" demo or a NIWWTS drop
  */
+@import './wishlist.css';
 @font-face {
   font-family: 'Archivo';
   font-style: normal;

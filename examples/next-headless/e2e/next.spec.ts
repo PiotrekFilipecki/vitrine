@@ -107,6 +107,9 @@ test.describe('Q1 · next-headless Store (production build)', () => {
     await first.focus();
     await expect(first.locator('vitrine-shader')).toHaveAttribute('data-vitrine-open', '');
     await page.keyboard.press(tab);
+    await expect(page.locator('.catalogue [data-save]').first()).toBeFocused();
+    await expect(first.locator('vitrine-shader')).not.toHaveAttribute('data-vitrine-open', '');
+    await page.keyboard.press(tab);
     await expect(second).toBeFocused();
     await expect(first.locator('vitrine-shader')).not.toHaveAttribute('data-vitrine-open', '');
   });

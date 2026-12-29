@@ -32,3 +32,10 @@ pnpm test         # vitest (unit)
 pnpm test:e2e     # playwright (chromium, webkit, firefox) against scripts/serve.mjs on :4173
 pnpm serve        # static server for examples/ and spikes
 ```
+
+## Wishlist · 2026-12-29
+
+Both fixture demos share the wishlist UI in examples/static/wishlist.js. Open #wishlist to preview three releases.
+The Court sneaker launch is pinned on save. Preview dates never advance the real visit history.
+Tests: pnpm test and pnpm exec playwright test wishlist.spec.ts --project=chromium --project=webkit
+Branch feat/wishlist-return awaits Piotrek’s review. No store credentials, deployment or new dependencies.

@@ -1,39 +1,24 @@
 // Store demo (Q1): page script shared by index.html and product.html. No bundler, no framework.
-//  1. Pre-order dates roll with the calendar: the release is always nine days from today (the footer says so), so
-//     the frost on the page is the frost a real pre-order would show nine days out. Must run before the element
-//     reads `bind`, which it does when it is imported (step 3).
+// The wishlist owns the demo release date. Keep the four fixed examples independent.
 //  2. Probe for the e2e tests and the devlog: ready events, modes, fallbacks (window.__vitrine).
 //  3. The photo first, the glass after (Q0 finding): the element is imported once the LCP photo has decoded and
 //     painted (two frames), so the LCP frame never waits for the element's JS. `?effects=off` keeps it out
 //     (Lighthouse comparison).
-const DAY = 86_400_000;
-const LEAD_DAYS = 9;
+import { DAY, releaseAt } from './wishlist-time.js';
+import { mountWishlist } from './wishlist.js';
 const q = new URLSearchParams(location.search);
 
 function rollDates() {
   const now = Date.now();
-  // Release at 10:00 UTC, nine days out.
-  const release = new Date(Math.floor((now + LEAD_DAYS * DAY) / DAY) * DAY + 10 * 3_600_000);
-  const iso = release.toISOString().replace('.000', '');
-  for (const el of document.querySelectorAll('vitrine-shader[data-release]'))
-    el.setAttribute('bind', `date:${iso}`);
+  // A working date even if the wishlist catalogue is unavailable.
+  const release = new Date(releaseAt(now));
+  for (const el of document.querySelectorAll('[data-release]'))
+    el.setAttribute('bind', 'date:' + release.toISOString());
   // The scale: the same release seen 30, 7 and 1 day before it, and on the day.
   for (const el of document.querySelectorAll('vitrine-shader[data-days-before]')) {
     const days = Number(el.getAttribute('data-days-before'));
     const to = new Date(now + days * DAY - (days === 0 ? 3_600_000 : 0));
     el.setAttribute('bind', `date:${to.toISOString().replace(/\.\d+Z$/, 'Z')}`);
-  }
-  const day = release.getUTCDate();
-  const month = release.toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' });
-  for (const el of document.querySelectorAll('[data-release-label]')) {
-    // Cards are narrow (two columns on a phone): the short form keeps the tag on one line.
-    el.textContent =
-      el.getAttribute('data-release-label') === 'short'
-        ? `Pre-order · ${day} ${month.slice(0, 3)}`
-        : `Pre-order · ships ${day} ${month}`;
-  }
-  for (const el of document.querySelectorAll('[data-release-date]')) {
-    el.innerHTML = `Ships<br />${day} ${month.slice(0, 3)}`;
   }
 }
 
@@ -70,6 +55,15 @@ function importAfterLcp() {
 
 // Module scripts run after parsing: the DOM is complete here.
 rollDates();
+const base = new URL('./', import.meta.url);
+fetch(new URL('../fixtures/catalog.json', base))
+  .then((response) => response.json())
+  .then((catalog) => mountWishlist(catalog, base, true, q.get('effects') !== 'off'))
+  .catch((error) => {
+    console.error('Wishlist unavailable', error);
+    document.querySelector('[data-wishlist]').textContent = 'Wishlist unavailable';
+    for (const el of document.querySelectorAll('[data-save]')) el.hidden = true;
+  });
 probe();
 if (document.readyState === 'complete') importAfterLcp();
 else addEventListener('load', importAfterLcp, { once: true });

@@ -1,3 +1,4 @@
+import { releaseAt } from '../../static/wishlist-time.js';
 import catalog from '../public/fixtures/catalog.json';
 import type { Product } from './catalog';
 
@@ -15,10 +16,9 @@ interface CatalogItem {
   height: number;
 }
 
-const DAY = 86_400_000;
-/** Same as examples/static/demo.js: the demo pre-order always ships nine days from today, 10:00 UTC. */
+/** Initial server date. Saving the shoe pins the launch in this browser. */
 export function demoReleaseDate(now = Date.now()): string {
-  return new Date(Math.floor((now + 9 * DAY) / DAY) * DAY + 10 * 3_600_000).toISOString().replace('.000', '');
+  return new Date(releaseAt(now)).toISOString().replace('.000', '');
 }
 
 export function fixtureProducts(): Product[] {

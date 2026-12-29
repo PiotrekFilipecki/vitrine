@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { LoupeImage } from '@vitrine/react';
-import { formatPrice, getProduct, getProducts, releaseLabel } from '@/lib/catalog';
+import { catalogSource, formatPrice, getProduct, getProducts, releaseLabel } from '@/lib/catalog';
 
 export const revalidate = 300;
 
@@ -70,14 +70,21 @@ export default async function ProductPage({
         <p className="pdp__desc">{product.description}</p>
         {product.spec ? <p className="pdp__spec">{product.spec}</p> : null}
         {product.releaseDate ? (
-          <p className="pdp__spec">Pre-order · ships {releaseLabel(product.releaseDate)}</p>
+          <p className="pdp__spec" data-release-label="">
+            Pre-order · ships {releaseLabel(product.releaseDate)}
+          </p>
         ) : null}
         <div>
-          <button className="buy" type="button">
+          <button className="buy" type="button" data-preorder-buy={product.releaseDate ? '' : undefined}>
             {product.releaseDate ? 'Pre-order' : 'Add to cart'}{' '}
             <span className="price">{formatPrice(product.price)}</span>
           </button>
         </div>
+        {catalogSource() === 'fixtures' ? (
+          <button type="button" disabled className="wish-save" data-save={product.handle}>
+            Save to wishlist
+          </button>
+        ) : null}
         <p className="pdp__hint">
           <span className="hint--mouse">Move over the photograph to look closer.</span>
           <span className="hint--touch">Hold a finger on the photograph to look closer.</span>

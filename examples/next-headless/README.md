@@ -16,7 +16,9 @@ pnpm --filter next-headless dev     # development
 
 Without environment variables the catalogue comes from `examples/fixtures/catalog.json` and the photographs from
 `examples/fixtures/products` (Unsplash License, `examples/fixtures/CREDITS.md`), copied into `public/fixtures/` by
-`scripts/sync-fixtures.mjs` on `dev`/`build`; the footer says so. The demo pre-order ships nine days from today.
+`scripts/sync-fixtures.mjs` on `dev`/`build`; the footer says so. Open `/#wishlist` for the
+[interactive wishlist](../static/README.md#wishlist). Saving the Court sneaker pins the release date in this
+browser. The sample timeline is available only with fixtures and has no access to the Storefront API.
 
 ## Storefront API mode
 
