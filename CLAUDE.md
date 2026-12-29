@@ -56,3 +56,5 @@ Piotrek owns all paths (.github/CODEOWNERS) and controls merges. No direct pushe
 
 README links to #how-it-works. The captioned silent film loads on demand (MP4 and WebM).
 Run launch.spec.ts to check playback, links, focus restoration and accessibility on both engines.
+
+Project setting · 2026-12-29 · Keep automatic commit and PR attribution disabled in this repository.

@@ -45,3 +45,9 @@ Osobny workflow dla pull_request z odczytem kodu, bez pozostawiania danych logow
 Prawdziwy przebieg wyboru zdjęcia słuchawek i ustawienia daty w lokalnym podglądzie, suwak i premiera. Zapis klatek w Chromium, montaż FFmpeg. 405 klatek przy 24 kl./s daje 16,875 s. Angielskie napisy na obrazie i opis pod filmem. README ma animowany podgląd i link do odtwarzacza. Pliki wideo ładowane na żądanie, bez zewnętrznego odtwarzacza i stałych opłat.
 
 Skille użyte w obu fazach wizualnych opisuje devlog Launch. code-reviewer i security-perf-auditor obejmują nawigację, fokus, brak pobierania wideo przed kliknięciem i odtwarzanie. Test WebKit wykrył brak powrotu fokusu do linku po Escape. Po zamknięciu fokus wraca jawnie do How it works.
+
+## 29.12.2026 · Współautorstwo
+
+Z kopii historii main usunięto 58 automatycznych wpisów współautora. Sprawdzone 63 pary drzew, autorów, committerów i treści komunikatów. Oryginalne podpisy dwóch commitów GitHuba znajdują się w prywatnym backupie. Opublikowane tagi wydań pozostają przy oryginałach. Konfiguracja projektu wyłącza automatyczny dopisek w nowych commitach i opisach PR. Przegląd code-reviewer i security-perf-auditor obejmuje zakres zmian oraz przywrócenie reguł main.
+
+W odtworzonej kopii przeszły build, typecheck, lint, 85 testów Vitest i składanie GitHub Pages (96 plików).
