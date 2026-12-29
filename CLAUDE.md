@@ -46,3 +46,8 @@ GitHub Pages root serves index.html and launch/ (ADR-0005). Keep /examples/stati
 Photos stay in memory, never send them to a server. Shared frost.js / frost.css in examples/static, date presets in wishlist-time.js.
 pnpm build && node scripts/pages-site.mjs
 pnpm exec playwright test launch.spec.ts wishlist.spec.ts --project=chromium --project=webkit
+
+## Main · 2026-12-29
+
+Piotrek requires protected main. Use a pull request, pass VITRINE checks and resolve review threads.
+Piotrek owns all paths (.github/CODEOWNERS) and controls merges. No direct pushes, force pushes or deletion.
