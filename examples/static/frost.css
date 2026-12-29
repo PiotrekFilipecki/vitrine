@@ -1,0 +1,26 @@
+.wish-photo {
+  display: block;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-2);
+  aspect-ratio: 4/5;
+  max-height: 44svh;
+}
+.wish-photo img,
+.wish-photo vitrine-shader {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wish-photo vitrine-shader {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* Keep the controls responsive before WebGL is ready or when the browser lacks it. */
+.wish-photo vitrine-shader:not([data-vitrine-state='baked']) > img {
+  filter: blur(var(--pending-blur));
+  transform: scale(1.15);
+}

@@ -29,3 +29,9 @@ Niesprawdzone na fizycznym telefonie, w Firefoksie i z VoiceOver. Build zgłasza
 | security-perf-auditor       | Zapis i obciążenie              | Identyfikatory sprawdzane z katalogiem, tekst przez textContent. Pomiar po ustaniu ruchu wykazał zero aktywnych kontekstów.                                                                       |
 
 [Decyzja o zapisie i animacji](docs/adr/0004-wishlist.md) · [Logi komend i testów](docs/vitrine/devlog/Wishlist.md)
+
+## 29.12.2026 · Landing i własne zdjęcie
+
+Strona główna Pages, linki w obu sklepach i README. Wybór pliku lub upuszczenie zdjęcia, kalendarz i podgląd ostatnich 30 dni, pauza, oryginał i powrót do przykładu. Bez dodanych usług, kont, uploadu, zależności i stałych opłat.
+
+Build, typecheck, lint oraz 85 testów Vitest przeszły. Playwright najpierw 53/54, po sprawdzeniu skrótu Option+Tab w WebKit powtórka 8/8 dla landingu. Pozostałe 46 scenariuszy przeszło w pierwszym przebiegu. Wybór zdjęcia testowego po załadowaniu strony w obu silnikach dał zero żądań HTTP. Testy mobilne w emulacji. [Pełne wyniki i skille](docs/vitrine/devlog/Launch.md) · [Decyzja](docs/adr/0005-launch-preview.md).

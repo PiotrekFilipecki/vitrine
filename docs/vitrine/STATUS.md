@@ -1,6 +1,8 @@
 # VITRINE · STATUS
 
-Aktualizacja: 03.11.2026, Q1 domknięte na polecenie Piotrka („rób wszystko do końca”): `r0-kierunek` i `q1-trzy-efekty` zmergowane fast-forward do lokalnego `main`, tag `v0.2.0`, wersje paczek 0.2.0, README/CHANGELOG/ROADMAP/submission na v0.2, motyw testowy (lokalna kopia `examples/theme-test/live`) przepięty na snippety v0.2. Wydanie 0.2.0 opublikowane 03.11.2026 przez Piotrka skryptem `scripts/release-0.2.sh`: repo publiczne, Pages, Vercel, Release, npm. Zostały: motyw testowy na sklepie, Firefox, bramka telefonu, zgłoszenia (lista niżej). Decyzja: `docs/adr/0003-v02-trzy-efekty.md`. Devlog: `docs/vitrine/devlog/Q1-trzy-efekty.md`.
+29.12.2026 · Wishlista z animacją powrotu w obu demach. Strona główna Pages z podglądem własnego zdjęcia i daty. [ADR-0005](../adr/0005-launch-preview.md) · [testy](devlog/Launch.md).
+
+03.11.2026, Q1 domknięte na polecenie Piotrka („rób wszystko do końca”): `r0-kierunek` i `q1-trzy-efekty` zmergowane fast-forward do lokalnego `main`, tag `v0.2.0`, wersje paczek 0.2.0, README/CHANGELOG/ROADMAP/submission na v0.2, motyw testowy (lokalna kopia `examples/theme-test/live`) przepięty na snippety v0.2. Wydanie 0.2.0 opublikowane 03.11.2026 przez Piotrka skryptem `scripts/release-0.2.sh`: repo publiczne, Pages, Vercel, Release, npm. Zostały: motyw testowy na sklepie, Firefox, bramka telefonu, zgłoszenia (lista niżej). Decyzja: `docs/adr/0003-v02-trzy-efekty.md`. Devlog: `docs/vitrine/devlog/Q1-trzy-efekty.md`.
 
 Wcześniej: 30.10.2026, R0 (reset kierunku) na gałęzi `r0-kierunek` od `main` (`85b9349`, z Q0). Commit R0 powstał po wstępnym przeglądzie Cowork; pełna weryfikacja Cowork zakończyła się 30.10.2026 ok. 01:20 werdyktem „gotowe” (`docs/vitrine/raport-weryfikacji-R0.md`, skopiowany w Q1). Decyzja: `docs/adr/0002-kierunek-v2.md` + `docs/vitrine/KIERUNEK-v2.md` (zastępuje PLAN D13 i domyślny dither). PROMPTY-v02 Q1–Q4 wstrzymane do bramki R0. Devlog: `docs/vitrine/devlog/R0-kierunek.md`.
 

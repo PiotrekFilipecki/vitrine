@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/readme-hero.jpg" alt="Store, the VITRINE demo: a black bar stool behind reeded shop-window glass next to the words Look through the glass" width="100%" />
+  <img src="launch/cover.jpg" alt="VITRINE: a sneaker behind fluted glass before its release" width="100%" />
 </p>
 
 <h1 align="center">VITRINE</h1>
@@ -18,7 +18,9 @@
 </p>
 
 <p align="center">
-  <a href="https://piotrekfilipecki.github.io/vitrine/examples/static/"><b>Live demo (static HTML)</b></a> ·
+  <a href="https://piotrekfilipecki.github.io/vitrine/"><b>Try your own photo</b></a> ·
+  <a href="https://piotrekfilipecki.github.io/vitrine/examples/static/#wishlist">Wishlist demo</a> ·
+  <a href="https://piotrekfilipecki.github.io/vitrine/examples/static/"><b>Store (HTML)</b></a> ·
   <a href="https://vitrine-hazel-three.vercel.app/"><b>Headless demo (Next.js)</b></a>
 </p>
 
@@ -30,6 +32,17 @@ VITRINE puts your product photos behind reeded shop-window glass that slides awa
 pre-order card until its release date, and gives the product page a loupe. The `<img>` your page already renders
 stays the content; the effect is a layer on top of it. Built on [Paper Shaders](https://shaders.paper.design)
 (Apache-2.0). The demo is "Store", a made-up shop with twelve product photographs from Unsplash.
+
+## Preview a launch
+
+Choose or drop a JPG, PNG or WebP up to 20 MB. Set a release date in your local calendar and scrub through
+the final 30 days. Play the reveal or toggle Original to compare. The photo stays in this tab. Reloading
+restores the sample. This sandbox does not publish a product or schedule sales.
+
+The preview blends the same three glass presets as the Store wishlist. The production element interpolates
+shader parameters instead. Both are visual effects. Never use a public photo layer to enforce an embargo.
+
+Planning a Shopify launch? [Work with Piotr Filipecki on your drop](https://contra.com/piotr_filipecki_mq5okutd).
 
 ## Three moments in a shop
 

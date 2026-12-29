@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>VITRINE · Product reveals for Shopify and Next.js</title>
+    <meta
+      name="description"
+      content="Try a timed reveal with your own product photo and release date. VITRINE is an open-source toolkit for Shopify, Next.js and HTML by Piotr Filipecki."
+    />
+    <meta property="og:title" content="VITRINE · The slow reveal" />
+    <meta
+      property="og:description"
+      content="What if a release date controlled the product photo? Try it with yours."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://piotrekfilipecki.github.io/vitrine/" />
+    <meta property="og:image" content="https://piotrekfilipecki.github.io/vitrine/launch/cover.jpg" />
+    <meta
+      property="og:image:alt"
+      content="A pair of sneakers emerging from behind fluted glass in VITRINE."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://piotrekfilipecki.github.io/vitrine/" />
+    <link rel="icon" href="./launch/mark.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="./examples/fonts/archivo/archivo-latin-wdth-wght.woff2"
+    />
+    <link rel="stylesheet" href="./launch/site.css" />
+    <script type="module" src="./launch/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#preview">Skip to preview</a>
+    <header>
+      <a class="brand" href="./"><img src="./launch/mark.svg" width="32" height="30" alt="" />VITRINE</a>
+      <nav aria-label="Main">
+        <a href="./examples/static/">Store demo <span aria-hidden="true">↗</span></a
+        ><a href="#install">Get started</a
+        ><a href="https://github.com/PiotrekFilipecki/vitrine">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <section id="preview" aria-labelledby="headline">
+        <div class="intro">
+          <div class="label">Open source for Shopify &amp; Next.js</div>
+          <h1 id="headline">The slow <br />reveal.</h1>
+          <p>As launch day gets closer, the glass clears. Try it with your own product photo.</p>
+        </div>
+        <div class="settings" hidden>
+          <div class="tools">
+            <button id="choose" class="solid">
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6" /></svg
+              ><span>Choose photo</span>
+            </button>
+            <input
+              id="file"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+              aria-label="Product photo"
+            />
+            <label class="picker"
+              >Release date<input type="date" id="date" required aria-describedby="date-error"
+            /></label>
+          </div>
+          <p id="date-error" role="alert"></p>
+          <p class="note">JPG, PNG or WebP up to 20 MB. Your photo stays on this device.</p>
+          <div class="feedback">
+            <p id="message" role="status"></p>
+            <button id="reset" hidden>Restore sample</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="frame">
+            <div id="image">
+              <img
+                src="./examples/fixtures/products/w1000/03-sneaker.webp"
+                alt="Cream sneakers on an orange background"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="tag" hidden><time></time><span id="remaining"></span></div>
+            <button id="compare" hidden aria-pressed="false">
+              <svg
+                aria-hidden="true"
+                width="19"
+                height="19"
+                viewBox="0 0 22 22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <path d="M1 11q10-15 20 0-10 15-20 0Z" />
+                <circle cx="11" cy="11" r="3" /></svg
+              >Original
+            </button>
+            <div class="drop" hidden>Drop photo here</div>
+          </div>
+          <div class="timeline" hidden>
+            <button id="play" aria-label="Play reveal">
+              <svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M5 2 18 10 5 18Z" />
+              </svg>
+            </button>
+            <div class="track">
+              <input id="day" type="range" aria-label="Preview date" step="1" />
+              <div><button id="start">30 days before</button><button id="end">Release day</button></div>
+            </div>
+          </div>
+          <noscript>Enable JavaScript to preview a release.</noscript>
+        </div>
+      </section>
+      <section class="story" aria-labelledby="story-title">
+        <div class="still">
+          <vitrine-shader effect="glass" preset="window"
+            ><img
+              loading="lazy"
+              src="./examples/fixtures/products/w1000/08-headphones.webp"
+              alt="Over-ear headphones behind sliding glass"
+          /></vitrine-shader>
+        </div>
+        <div class="copy">
+          <div class="label">The Store demo</div>
+          <h2 id="story-title">Come back<br />in a week.</h2>
+          <p>
+            Save a blurred silhouette. When you return, the glass clears from where you left it. Skip a week
+            in the demo to see what’s changed.
+          </p>
+          <a class="line" href="./examples/static/#wishlist"
+            >Try the wishlist <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+      <section id="install" aria-labelledby="install-title">
+        <div>
+          <div class="label">Apache 2.0</div>
+          <h2 id="install-title">Use Vitrine.</h2>
+          <p>
+            Put glass on a product card or add a loupe to inspect the stitching. Start with your existing
+            image.
+          </p>
+        </div>
+        <div class="links">
+          <a href="https://github.com/PiotrekFilipecki/vitrine/tree/main/shopify-theme"
+            >Shopify theme <small>Liquid snippets</small> <span aria-hidden="true">↗</span></a
+          >
+          <a href="https://github.com/PiotrekFilipecki/vitrine/tree/main/examples/next-headless"
+            >Next.js <small>React example</small> <span aria-hidden="true">↗</span></a
+          >
+          <a href="https://github.com/PiotrekFilipecki/vitrine#plain-html"
+            >Plain HTML <small>Custom element</small> <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="contact">
+        <div class="label">By Piotr Filipecki</div>
+        <a href="https://contra.com/piotr_filipecki_mq5okutd"
+          >Plan a drop with me <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <div class="sources">
+        <a href="https://shaders.paper.design">Powered by Paper Shaders</a
+        ><a href="https://github.com/PiotrekFilipecki/vitrine/blob/main/examples/fixtures/CREDITS.md"
+          >Photo credits</a
+        ><a href="https://github.com/PiotrekFilipecki/vitrine">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
