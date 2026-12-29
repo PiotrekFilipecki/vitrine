@@ -3,7 +3,9 @@ import localFont from 'next/font/local';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { catalogSource } from '@/lib/catalog';
+import { Wishlist } from '@/components/Wishlist';
 import './globals.css';
+import '../../static/wishlist.css';
 
 // Archivo from the repo (OFL, examples/fonts/archivo): the build needs no network, CI included.
 const archivo = localFont({
@@ -37,17 +39,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <nav aria-label="Main">
             <Link href="/#objects">Objects</Link>
             <Link href="/#pre-order">Pre-order</Link>
+            {source === 'fixtures' ? <Wishlist /> : null}
             <span className="cart">Cart (0)</span>
           </nav>
         </header>
         <main id="main">{children}</main>
         <footer>
           <p className="footer__credits">
-            Store is made up: names, prices and copy are invented for this demo, and the pre-order date is
-            always nine days from today.{' '}
+            Store is made up: names, prices and copy are invented for this demo.{' '}
             {source === 'storefront'
               ? 'Catalogue from the Storefront API of the dev store, revalidated every 5 minutes.'
-              : 'Catalogue and photographs from the repo (Unsplash License, examples/fixtures/CREDITS.md).'}
+              : 'The shoe ships nine days after you first save it. Catalogue and photographs from the repo (Unsplash License, examples/fixtures/CREDITS.md).'}
           </p>
           <p className="footer__about">
             <a href="https://github.com/PiotrekFilipecki/vitrine">VITRINE</a>, open source (Apache-2.0).{' '}

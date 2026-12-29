@@ -11,7 +11,7 @@ export default defineConfig({
     alias: [{ find: /^#paper\/(.*)$/, replacement: `${paperDist}$1` }],
   },
   test: {
-    include: ['packages/*/src/**/*.test.{ts,tsx}'],
+    include: ['packages/*/src/**/*.test.{ts,tsx}', 'examples/static/*.test.mjs'],
     environment: 'node',
   },
 });

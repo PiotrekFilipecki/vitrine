@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { GlassProductImage, PreorderGlassImage } from '@vitrine/react';
 import { ProductCard } from '@/components/ProductCard';
-import { formatPrice, getProducts, releaseLabel, type Product } from '@/lib/catalog';
+import { catalogSource, formatPrice, getProducts, releaseLabel, type Product } from '@/lib/catalog';
 
 export const revalidate = 300;
 
@@ -137,7 +137,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
               <h2 id="preorder-title" className="visually-hidden">
                 {preorder.title}, pre-order
               </h2>
-              <p className="preorder__date">
+              <p className="preorder__date" data-release-date>
                 Ships
                 <br />
                 {releaseLabel(preorder.releaseDate).replace(/^(\d+ \w{3}).*$/, '$1')}
@@ -152,6 +152,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
                 The glass clears a little every day until the release. A month out you see a shape; on the
                 day, the shoe.
               </p>
+              {catalogSource() === 'fixtures' ? (
+                <button type="button" disabled className="wish-save" data-save={preorder.handle}>
+                  Save to wishlist
+                </button>
+              ) : null}
               {effects ? (
                 <ol className="scale" aria-label="How the glass clears">
                   {SCALE.map(([days, label]) => (

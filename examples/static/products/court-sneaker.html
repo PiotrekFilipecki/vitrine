@@ -33,6 +33,9 @@
       <nav aria-label="Main">
         <a href="../#objects">Objects</a>
         <a href="../#pre-order">Pre-order</a>
+        <button type="button" disabled class="wish-open" data-wishlist aria-haspopup="dialog">
+          Wishlist (0)
+        </button>
         <span class="cart" data-cart aria-live="polite">Cart (0)</span>
       </nav>
     </header>
@@ -72,8 +75,11 @@
         <p class="pdp__spec">EU 36–46</p>
         <p class="pdp__spec" data-release-label>Pre-order · ships 11 November</p>
         <div>
-          <button class="buy" type="button" data-add>Pre-order <span class="price">€&nbsp;140</span></button>
+          <button class="buy" type="button" data-add data-preorder-buy>
+            Pre-order <span class="price">€&nbsp;140</span>
+          </button>
         </div>
+        <button type="button" disabled class="wish-save" data-save="court-sneaker">Save to wishlist</button>
         <p class="pdp__hint">
           <span class="hint--mouse">Move over the photograph to look closer.</span>
           <span class="hint--touch">Hold a finger on the photograph to look closer.</span>

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { GlassProductImage, PreorderGlassImage } from '@vitrine/react';
-import { formatPrice, releaseLabel, type Product } from '@/lib/catalog';
+import { catalogSource, formatPrice, releaseLabel, type Product } from '@/lib/catalog';
 
 const SIZES = '(min-width: 901px) 30vw, 48vw';
 
@@ -53,9 +53,16 @@ export function ProductCard({ product, effects = true }: { product: Product; eff
         </span>
         <span className="card__note">{product.note}</span>
         {product.releaseDate ? (
-          <span className="card__tag">Pre-order · {shortDate(releaseLabel(product.releaseDate))}</span>
+          <span className="card__tag" data-release-label="short">
+            Pre-order · {shortDate(releaseLabel(product.releaseDate))}
+          </span>
         ) : null}
       </Link>
+      {catalogSource() === 'fixtures' ? (
+        <button type="button" disabled className="wish-save" data-save={product.handle}>
+          Save to wishlist
+        </button>
+      ) : null}
     </article>
   );
 }

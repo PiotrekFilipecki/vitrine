@@ -1,0 +1,31 @@
+# VITRINE · Wishlista
+
+29.12.2026 · `feat/wishlist-return` · do oceny Piotrka, bez publikacji.
+
+W demie HTML i Next.js otwórz `#wishlist` i wybierz **Return in a week**. Zobaczysz trzy przykładowe premiery.
+Zapisz Court sneaker, żeby utrwalić termin premiery. Po powrocie szkło odsłoni różnicę od poprzedniej wizyty.
+Suwak i przykładowe produkty nie zmieniają zapisanej historii.
+
+- Zapis lokalny w przeglądarce, wspólny dla kart tej samej domeny i portu. Bez synchronizacji między urządzeniami.
+- Zablokowany localStorage ogranicza zapis do bieżącej strony. Komunikat pojawia się w oknie.
+- Zmiana dotyczy katalogu demonstracyjnego. Motyw Shopify, Storefront API i paczki npm pozostają bez zmian.
+- Brak nowych usług, zależności i stałych kosztów. Przy otwarciu lista przygotowuje obrazy trzech etapów szkła. Sam suwak zmienia krycie.
+- Przybliżenie między etapami może wyglądać nieco inaczej niż płynna interpolacja parametrów w karcie produktu.
+
+## Kontrola
+
+Build, typecheck, lint i 85 testów jednostkowych przeszły. Po poprawkach przeszło 16 testów wishlisty i 30 dotychczasowych przypadków demo w Chromium i WebKit.
+Przy pierwszym uruchomieniu dwa testy wymagały powtórki. Serwer Python przerwał pobieranie zdjęć, a WebKit zgłosił anulowany prefetch przy natychmiastowym przeładowaniu. Powtórki na serwerze Node i po oczekiwaniu na zakończenie pobierania zachowują wszystkie asercje.
+Niesprawdzone na fizycznym telefonie, w Firefoksie i z VoiceOver. Build zgłasza istniejące ostrzeżenie tsup o pominięciu importu typów JSX.
+
+| Skill                       | Zastosowanie                    | Wynik                                                                                                                                                                                             |
+| --------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| taste-guardrail             | Lock i Exit Check z KIERUNEK-v2 | Papier, tusz i zdjęcia z repo. Jedyny efekt to szkło.                                                                                                                                             |
+| piotrek-frontend-design     | Układ                           | Pojedynczy but obok dużej daty, na telefonie zdjęcie pod suwakiem.                                                                                                                                |
+| copywriter-pl               | Angielskie akcje                | Osobne opisy dla podglądu i zapisanych produktów.                                                                                                                                                 |
+| design-motion:motion-design | Powrót                          | Łagodne przejście między ujęciami. Suwak przerywa ruch, reduced motion pomija animację.                                                                                                           |
+| a11y-gate                   | Osiem bramek                    | Kontrast 15,62 i 6,51 do 1. Klawiatura, fokus, semantyka, etykiety, obrazy, reduced motion i komunikaty sprawdzone w kodzie i testach. axe bez naruszeń przy 320, 390 i 1440 px w oknie podglądu. |
+| code-reviewer               | Kontrola kodu i testów          | Wspólny moduł, osobne funkcje dla czasu. Test Tab sprawdza dodatkowy przystanek na przycisku zapisu.                                                                                              |
+| security-perf-auditor       | Zapis i obciążenie              | Identyfikatory sprawdzane z katalogiem, tekst przez textContent. Pomiar po ustaniu ruchu wykazał zero aktywnych kontekstów.                                                                       |
+
+[Decyzja o zapisie i animacji](docs/adr/0004-wishlist.md) · [Logi komend i testów](docs/vitrine/devlog/Wishlist.md)
