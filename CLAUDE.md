@@ -51,3 +51,8 @@ pnpm exec playwright test launch.spec.ts wishlist.spec.ts --project=chromium --p
 
 Piotrek requires protected main. Use a pull request, pass VITRINE checks and resolve review threads.
 Piotrek owns all paths (.github/CODEOWNERS) and controls merges. No direct pushes, force pushes or deletion.
+
+## Walkthrough · 2026-12-29
+
+README links to #how-it-works. The captioned silent film loads on demand (MP4 and WebM).
+Run launch.spec.ts to check playback, links, focus restoration and accessibility on both engines.

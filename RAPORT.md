@@ -39,3 +39,9 @@ Build, typecheck, lint oraz 85 testów Vitest przeszły. Playwright najpierw 53/
 ## 29.12.2026 · Kontrola zmian na main
 
 Osobny workflow dla pull_request z odczytem kodu, bez pozostawiania danych logowania w checkout. Wymaga builda, typechecku, lintowania, testów Vitest i złożenia Pages. CODEOWNERS obejmuje też reguły i workflow. Skille code-reviewer i security-perf-auditor. Testy zmian repo uruchamia workflow VITRINE checks. Testy przeglądarkowe są osobne, opisane w CONTRIBUTING.md.
+
+## 29.12.2026 · Film „How it works”
+
+Prawdziwy przebieg wyboru zdjęcia słuchawek i ustawienia daty w lokalnym podglądzie, suwak i premiera. Zapis klatek w Chromium, montaż FFmpeg. 405 klatek przy 24 kl./s daje 16,875 s. Angielskie napisy na obrazie i opis pod filmem. README ma animowany podgląd i link do odtwarzacza. Pliki wideo ładowane na żądanie, bez zewnętrznego odtwarzacza i stałych opłat.
+
+Skille użyte w obu fazach wizualnych opisuje devlog Launch. code-reviewer i security-perf-auditor obejmują nawigację, fokus, brak pobierania wideo przed kliknięciem i odtwarzanie. Test WebKit wykrył brak powrotu fokusu do linku po Escape. Po zamknięciu fokus wraca jawnie do How it works.

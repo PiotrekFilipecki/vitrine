@@ -25,7 +25,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/readme-glass.gif" alt="The cursor moves over a product card and the reeded glass slides away to the right, then back" width="720" />
+  <a href="https://piotrekfilipecki.github.io/vitrine/#how-it-works"><img src="docs/media/readme-launch.gif" alt="Choose a photo, set the date and scrub through the last 30 days to reveal a pair of headphones." width="720" /></a><br />
+  <a href="https://piotrekfilipecki.github.io/vitrine/#how-it-works"><b>Watch the 17-second walkthrough</b></a> ·
+  <a href="https://piotrekfilipecki.github.io/vitrine/launch/walkthrough.mp4">MP4</a>
 </p>
 
 VITRINE puts your product photos behind reeded shop-window glass that slides away under the cursor, frosts a
@@ -116,6 +118,10 @@ Storefront API or repo fixtures: [`examples/next-headless`](examples/next-headle
   Bar stool · € 240
 </a>
 ```
+
+<p align="center">
+  <img src="docs/media/readme-glass.gif" alt="The cursor moves over a product card and the reeded glass slides away to the right, then back" width="720" />
+</p>
 
 ## How it works
 
