@@ -38,4 +38,11 @@ pnpm serve        # static server for examples/ and spikes
 Both fixture demos share the wishlist UI in examples/static/wishlist.js. Open #wishlist to preview three releases.
 The Court sneaker launch is pinned on save. Preview dates never advance the real visit history.
 Tests: pnpm test and pnpm exec playwright test wishlist.spec.ts --project=chromium --project=webkit
-Branch feat/wishlist-return awaits Piotrek’s review. No store credentials, deployment or new dependencies.
+Wishlist shipped in 0c90d0a. No store credentials or new dependencies.
+
+## Launch preview · 2026-12-29
+
+GitHub Pages root serves index.html and launch/ (ADR-0005). Keep /examples/static/ and #wishlist stable.
+Photos stay in memory, never send them to a server. Shared frost.js / frost.css in examples/static, date presets in wishlist-time.js.
+pnpm build && node scripts/pages-site.mjs
+pnpm exec playwright test launch.spec.ts wishlist.spec.ts --project=chromium --project=webkit

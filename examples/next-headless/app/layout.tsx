@@ -53,6 +53,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </p>
           <p className="footer__about">
             <a href="https://github.com/PiotrekFilipecki/vitrine">VITRINE</a>, open source (Apache-2.0).{' '}
+            {source === 'fixtures' ? (
+              <>
+                <a href="https://piotrekfilipecki.github.io/vitrine/">Try your own photo</a> ·{' '}
+                <a href="https://contra.com/piotr_filipecki_mq5okutd">Plan a drop with Piotr</a> ·{' '}
+              </>
+            ) : null}
             <a href="https://shaders.paper.design">Powered by Paper Shaders</a>.
           </p>
         </footer>

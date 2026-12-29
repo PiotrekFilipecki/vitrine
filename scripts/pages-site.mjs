@@ -29,22 +29,8 @@ copy('third_party/paper-shaders'); // LICENSE + NOTICE travel with every redistr
 copy('LICENSE');
 copy('NOTICE');
 
-writeFileSync(
-  join(out, 'index.html'),
-  `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>VITRINE demo</title>
-    <meta http-equiv="refresh" content="0; url=examples/static/" />
-    <link rel="canonical" href="examples/static/" />
-  </head>
-  <body>
-    <p><a href="examples/static/">Store, a VITRINE demo: products behind reeded glass</a></p>
-  </body>
-</html>
-`
-);
+copy('index.html');
+copy('launch');
 writeFileSync(join(out, '.nojekyll'), ''); // serve folders as they are (no Jekyll processing)
 
 let files = 0;

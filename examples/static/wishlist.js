@@ -1,4 +1,5 @@
-import { DAY, WEEK, SNEAKER, releaseAt, STOPS, opacityAt, readEntries } from './wishlist-time.js';
+import { photograph } from './frost.js';
+import { DAY, WEEK, SNEAKER, releaseAt, STOPS, readEntries } from './wishlist-time.js';
 
 const KEY = 'vitrine.store.wishlist.v1';
 // Fictional sample launches put one item on sale, one almost ready and one still frosted after a week.
@@ -16,37 +17,6 @@ const button = (text) => {
   el.textContent = text;
   return el;
 };
-
-function photograph(product, src, frost) {
-  const box = document.createElement('span');
-  box.className = 'wish-photo';
-  const img = new Image(product.width, product.height);
-  img.alt = '';
-  img.src = src;
-  box.append(img);
-  const layers = frost
-    ? STOPS.map((days) => {
-        const pane = document.createElement('vitrine-shader');
-        // The fallback uses the same relative blur strengths as presets/glass.json.
-        pane.style.setProperty('--pending-blur', { 1: 3, 7: 9, 30: 18 }[days] + 'px');
-        pane.setAttribute('effect', 'glass');
-        pane.setAttribute('preset', 'preorder-' + days);
-        pane.setAttribute('reveal', 'none');
-        pane.setAttribute('aria-hidden', 'true');
-        pane.append(img.cloneNode());
-        box.append(pane);
-        return pane;
-      })
-    : [];
-  return {
-    box,
-    paint(days) {
-      layers.forEach((pane, i) => {
-        pane.style.opacity = String(opacityAt(days, i));
-      });
-    },
-  };
-}
 
 function makeDialog() {
   const dialog = document.createElement('dialog');
